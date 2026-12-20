@@ -1,4 +1,4 @@
 ---
 title: "Home"
-author : "Wasif Hamid, Asif Al Shahriar"
+author : "Wasif Hamid"
 ---
