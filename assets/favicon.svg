@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1c2136"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="-2" fill="#fbf6ec">WH<tspan fill="#e9541f">.</tspan></text>
+</svg>
