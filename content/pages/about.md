@@ -1,21 +1,16 @@
 ---
 title: About
-description: 'NeurIPS 2024 Machine Learning Paper Review'
-author: Wasif Hamid, Asif Al Shahriar
+description: 'About Wasif Hamid and this blog'
+author: Wasif Hamid
 toc : false
 ---
 
-This blog is part of our CSE471 assignment, where we discussed a paper from NeurIPS 2024. In addition to our primary review, we also evaluated two other related blogs.
+Hi, I'm Wasif Hamid. I'm a software engineer based in Dhaka, Bangladesh. I work on Android apps, applied machine learning, and the backend systems behind them.
 
-## Authors
+This blog is where I write about papers I read and projects I build. The first posts here are paper reviews I wrote with friends for a software engineering course at BUET. I left them as they were, and I plan to add shorter notes on my own projects over time.
 
-**Wasif Hamid**  
-ID: 1905026  
-GitHub: [Wasif Hamid](https://github.com/Shitdroid)
+## Where to find me
 
-**Asif Al Shahriar**  
-ID: 1905040  
-GitHub: [Asif Al Shahriar](https://github.com/barneystinson73)
-
-**Emran Mostofa**  
-ID: 1505048
+- Portfolio, projects, and contact details: [shitdroid.github.io](https://shitdroid.github.io/)
+- GitHub: [github.com/Shitdroid](https://github.com/Shitdroid)
+- Email: [wsf.hmd99@gmail.com](mailto:wsf.hmd99@gmail.com)

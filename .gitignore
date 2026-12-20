@@ -1,0 +1,6 @@
+# Build output (created by Hugo and the GitHub Actions workflow)
+/public/
+/resources/_gen/
+
+# Hugo lock file
+.hugo_build.lock

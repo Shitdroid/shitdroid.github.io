@@ -1,5 +1,5 @@
-# Sample workflow for building and deploying a Hugo site to GitHub Pages
-name: Deploy Hugo site to Pages
+# Build and deploy the portfolio (site root) and the Hugo blog (/blog/) to GitHub Pages
+name: Deploy site to Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -50,16 +50,26 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
-      - name: Build with Hugo
+      - name: Build the blog into public/blog
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
           TZ: America/Los_Angeles
         run: |
+          rm -rf public
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.pages.outputs.base_url }}/blog/" \
+            --destination public/blog
+      - name: Copy the portfolio to the site root
+        run: |
+          cp index.html styles.css script.js public/
+          mkdir -p public/assets/projects
+          cp assets/favicon.svg public/assets/
+          cp assets/*.pdf public/assets/ 2>/dev/null || true
+          cp assets/projects/* public/assets/projects/ 2>/dev/null || true
+          rm -f public/assets/projects/README.md
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
