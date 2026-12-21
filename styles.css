@@ -265,11 +265,13 @@ html[data-theme=dark] .contact-link span { color: var(--accent-ink); }
 .work-section { padding-top: 100px; padding-bottom: 110px; }
 .project-feature {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
+  grid-template-columns: .9fr 1.1fr;
   gap: 6%;
   align-items: center;
   padding-bottom: 90px;
 }
+.project-feature .project-visual { order: 2; }
+.project-feature .project-info { order: 1; }
 .project-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -636,6 +638,7 @@ html[data-theme=dark] a:focus-visible, html[data-theme=dark] button:focus-visibl
   .hero-art { height: 440px; max-width: 560px; }
   .intro-strip { grid-template-columns: 1fr; gap: 16px; }
   .project-feature { grid-template-columns: 1fr; gap: 28px; padding-bottom: 64px; }
+  .project-feature .project-visual, .project-feature .project-info { order: initial; }
   .project-row { gap: 4%; }
   .more-projects { grid-template-columns: 1fr 1fr; }
   .more-projects > div:first-child { grid-column: 1 / -1; }

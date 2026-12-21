@@ -60,7 +60,7 @@ The workflow copies new images from `assets/projects/` to the live site on the n
 
 ## Update your details
 
-- **My CV:** the site links to `assets/Wasif_Hamid_CV.pdf` from the hero and the contact section. I rebuilt this file from the CV text I sent, so it uses the site colors. I can replace it with my own PDF under the same filename if I want my original layout. The workflow copies all `assets/*.pdf` files to the live site.
+- **My CV:** the site links to `assets/Wasif_Hamid_CV.pdf` from the hero and the contact section. The PDF is compiled from the LaTeX CV I sent, so it matches my original layout and uses the site colors. The workflow copies all `assets/*.pdf` files to the live site.
 - **My LinkedIn:** the URL I sent is now linked from the portfolio contact section, the rebuilt CV, and the blog's social icons.
 - **My blog avatar:** `assets/avatar.jpg` is the old robot image used in the blog header. I can replace it with a photo or logo if I want.
 

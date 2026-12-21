@@ -54,9 +54,9 @@ theme = "hugo-blog-awesome"
     url = '/blog/posts/'
     weight = 20
   [[Languages.en-gb.menu.main]]
-    pageRef = "about"
+    pageRef = "pages/about"
     name = 'About'
-    url = '/blog/about/'
+    url = '/blog/pages/about/'
     weight = 30
   [[Languages.en-gb.menu.main]]
     # Link back to the main portfolio site (absolute URL: Hugo would treat '/' as /blog/)
