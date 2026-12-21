@@ -3,6 +3,8 @@ title: "Review of the Blog on RL-GPT (NeurIPS 2024)"
 date: 2025-01-09
 author: Wasif Hamid, Asif Al Shahriar
 description: A review of the blog on the paper published on RL-GPT in NeurIPS 2024
+tags: [reinforcement-learning, llm-agents, neurips-2024, paper-review]
+series: ["Paper reviews"]
 ---
 
 The blog provides a thorough and well-organized overview of RL-GPT, starting with a strong introduction and a detailed table of contents. The "Two-Agent Architecture" and "Example Use Cases" sections are particularly engaging, presenting the core ideas in a clear and relatable manner. While transitions between sections like "Going Deeper" and "Technical Deep Dive" might feel abrupt to some, the flow overall is sufficient to maintain reader engagement. The headings could be slightly more descriptive to guide the reader through the technical details more intuitively.

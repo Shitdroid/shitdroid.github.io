@@ -1,0 +1,14 @@
+{{- define "main" -}}
+<div class="wrapper list-page">
+    <header class="header">
+        <h1 class="header-title center">{{ .Title }}</h1>
+    </header>
+    <main class="page-content" aria-label="Content">
+        <ul class="term-list">
+        {{ range .Data.Terms.Alphabetical }}
+            <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="term-count">({{ .Count }})</span></li>
+        {{ end }}
+        </ul>
+    </main>
+</div>
+{{- end -}}

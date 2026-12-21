@@ -1,0 +1,6 @@
+{{- $pages := where .Site.RegularPages "Type" "posts" -}}
+{{- $out := slice -}}
+{{- range $pages.ByDate.Reverse -}}
+  {{- $out = $out | append (dict "title" .Title "url" .Permalink "date" (.Date.Format "2006-01-02") "description" (.Description | default (.Summary | plainify | truncate 160))) -}}
+{{- end -}}
+{{- $out | jsonify -}}

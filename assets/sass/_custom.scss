@@ -1,0 +1,10 @@
+// Project-level additions (shadows the theme's empty _custom.scss).
+.post-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .6rem;
+  margin-top: .25rem;
+}
+.post-tag { opacity: .85; }
+.term-list { list-style: none; padding: 0; li { margin: .4rem 0; } }
+.term-count { opacity: .6; }

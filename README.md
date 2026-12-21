@@ -7,45 +7,48 @@ This repo is the source for [shitdroid.github.io](https://shitdroid.github.io/).
 
 ## Run locally
 
-Serve the repo root for the portfolio, and build the blog into a `blog/` folder next to it. One simple way, using a temporary folder:
-
 ```bash
-# 1. Build the blog into /tmp/site/blog
-hugo --destination /tmp/site/blog --baseURL http://localhost:8000/blog/ --minify
-
-# 2. Copy the portfolio files next to it
-cp index.html styles.css script.js /tmp/site/
-mkdir -p /tmp/site/assets/projects && cp assets/favicon.svg /tmp/site/assets/
-
-# 3. Serve
-python -m http.server 8000 --directory /tmp/site
+scripts/build-local.sh          # build portfolio + blog into ./public-local (same layout as CI; git-ignored)
+scripts/build-local.sh serve    # build, then serve on http://localhost:8000
 ```
 
-Then open `http://localhost:8000`. The blog is at `http://localhost:8000/blog/`.
+Needs Hugo extended (the workflow pins 0.137.1) and `git submodule update --init` for the theme. The blog is at `http://localhost:8000/blog/`.
 
-You can also just open `index.html` in a browser. But the blog links will not work that way.
+Opening `index.html` directly also works for the portfolio, but the blog links will not.
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/hugo.yaml`. It builds the blog into `public/blog/`, copies the portfolio files into `public/`, and deploys `public/` to GitHub Pages.
+Pushing to `main` runs `.github/workflows/hugo.yaml`. It builds the blog into `public/blog/`, copies the portfolio files into `public/`, checks internal links with lychee (offline, so external sites cannot break the build), and deploys `public/` to GitHub Pages.
+
+## Writing a post
+
+`hugo new posts/my-post/index.md`, then set `tags` and optionally `series` in the front matter. Posts and pages with `draft: true` are not built; `roundtable-reconnect`, `thesis-gnn-aco` and `pages/now.md` are outlines waiting to be filled in. Run `hugo server -D` to preview drafts. The portfolio's "Writing" section loads the three newest posts from `/blog/posts/index.json`, so it updates itself. The cards in `index.html` are only a fallback.
 
 ## Project visuals
 
-The project blocks still use CSS mockups, not real screenshots. We need to swap them in a later patch.
+The project blocks show CSS mockups until you add real images. Put `roundtable.webp`, `monopoly-tracker.webp` and `ai-test-taker.webp` (or `.png` / `.jpg`) in `assets/projects/` and they replace the mockups automatically. See `assets/projects/README.md`.
+
+## Theme
+
+Both sites share one `theme` key in `localStorage` (same origin), so the choice carries across. With no saved choice they follow the system setting.
 
 ## Files
 
 - `index.html` — portfolio content and structure
 - `styles.css` — portfolio styles and color themes
-- `script.js` — theme toggle, mobile menu, reveal on scroll
+- `script.js` — theme toggle, mobile menu, screenshots, latest posts, reveal on scroll
+- `robots.txt`, `sitemap.xml` — portfolio SEO files (the blog generates its own sitemap)
+- `scripts/build-local.sh` — local build and serve
+- `layouts/`, `static/`, `assets/sass/` — blog overrides of the theme (post meta, taxonomies, JSON feed, social image)
 - `assets/favicon.svg` — favicon
+- `assets/avatar.jpg` — blog author avatar and the portfolio's social-preview image
 - `assets/Wasif_Hamid_CV.pdf` — CV download
-- `assets/projects/` — project screenshots will be placed here
+- `assets/projects/` — project screenshots (see Project visuals)
 - `hugo.toml`, `content/`, `themes/` — Hugo blog source and theme
 - `.github/workflows/hugo.yaml` — builds and deploys both parts
 
 ## Design notes
 
-- **Colors:** light is the default theme. It uses a cream background, navy text, orange as the main accent, with cobalt blue and gold details. A header button switches to a dark navy version and saves the choice in local storage.
+- **Colors:** the theme follows the system setting until the visitor picks one. Light uses a cream background, navy text, orange as the main accent, with cobalt blue and gold details. A header button switches to a dark navy version and saves the choice (see Theme above).
 - **Type:** one system font (Inter if installed, otherwise the system UI font) for the whole page. No web fonts are downloaded.
 - **Motion:** small reveal-on-scroll effect, card hover, and a status dot pulse. Turned off for visitors who ask for reduced motion.

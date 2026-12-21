@@ -4,6 +4,8 @@ date: 2025-01-03
 author: Wasif Hamid, Asif Al Shahriar
 description: A groundbreaking framework that teaches AI agents to think, adapt, and grow
 isStarred: true
+tags: [llm-agents, neurips-2024, paper-review]
+series: ["Paper reviews"]
 ---
 
 Artificial intelligence (AI) agents have come a long way from simply answering questions. Imagine a customer asking, "Will this camera case work for macro photography?" A good AI might say "no" based on product details, but a great AI would explain *why* it's unsuitable, consult past knowledge, seek expert advice if necessary, and learn for next time. At NeurIPS 2024, researchers introduced AGILE (AGent that Interacts and Learns from Environments), a groundbreaking framework that teaches AI agents to think, adapt, and grow.

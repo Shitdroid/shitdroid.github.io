@@ -13,6 +13,11 @@ ignoreErrors = ["additional-script-loading-error"] # ignore error of loading add
 
 theme = "hugo-blog-awesome"
 
+# Tags and series for posts. The posts list also gets a JSON feed (see content/posts/_index.md) that the portfolio reads.
+[taxonomies]
+  tag = "tags"
+  series = "series"
+
 [services]
 # To enable Google Analytics 4 (gtag.js) provide G-MEASUREMENT_ID below.
 # To disable Google Analytics, simply leave the field empty or remove the next two lines
@@ -46,17 +51,14 @@ theme = "hugo-blog-awesome"
   [[Languages.en-gb.menu.main]]
     pageRef = "/"
     name = 'Home'
-    url = '/blog/'
     weight = 10
   [[Languages.en-gb.menu.main]]
     pageRef = "posts"
     name = 'Posts'
-    url = '/blog/posts/'
     weight = 20
   [[Languages.en-gb.menu.main]]
     pageRef = "pages/about"
     name = 'About'
-    url = '/blog/pages/about/'
     weight = 30
   [[Languages.en-gb.menu.main]]
     # Link back to the main portfolio site (absolute URL: Hugo would treat '/' as /blog/)
@@ -70,13 +72,14 @@ theme = "hugo-blog-awesome"
 
 [Languages.en-gb.params]
   sitename = "Wasif Hamid's Blog"
-  defaultColor = "dark" # set color mode: dark, light, auto
+  defaultColor = "auto" # follows the system unless the visitor has chosen (shared with the portfolio)
   description = "Notes on Android, applied AI, and the projects I build."
   mainSections = ['posts']
   toc = true # set to false to disable table of contents 'globally'
   tocOpen = false # set to true to open table of contents by default
   goToTop = true # set to false to disable 'go to top' button
   dateFormat = ""
+  images = ["og-default.jpg"] # default social-preview image (static/og-default.jpg)
   rssFeedDescription = "summary" # available options: 1) summary 2) full
 
 [Languages.en-gb.params.author]

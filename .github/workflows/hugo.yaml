@@ -54,7 +54,7 @@ jobs:
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
-          TZ: America/Los_Angeles
+          TZ: Asia/Dhaka
         run: |
           rm -rf public
           hugo \
@@ -64,12 +64,18 @@ jobs:
             --destination public/blog
       - name: Copy the portfolio to the site root
         run: |
-          cp index.html styles.css script.js public/
+          cp index.html styles.css script.js robots.txt sitemap.xml public/
           mkdir -p public/assets/projects
-          cp assets/favicon.svg public/assets/
+          cp assets/favicon.svg assets/avatar.jpg public/assets/
           cp assets/*.pdf public/assets/ 2>/dev/null || true
           cp assets/projects/* public/assets/projects/ 2>/dev/null || true
           rm -f public/assets/projects/README.md
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Offline: only checks links between our own pages and files, so external sites can't flake the build.
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/public './public/**/*.html'
+          fail: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

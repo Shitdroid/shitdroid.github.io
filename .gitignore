@@ -4,3 +4,4 @@
 
 # Hugo lock file
 .hugo_build.lock
+/public-local/

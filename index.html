@@ -6,7 +6,29 @@
   <meta name="theme-color" content="#fbf6ec">
   <meta name="description" content="Wasif Hamid is a software engineer in Dhaka, Bangladesh. He builds Android apps, AI tools, and backend systems." />
   <title>Wasif Hamid — Software Engineer</title>
+  <link rel="canonical" href="https://shitdroid.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wasif Hamid">
+  <meta property="og:title" content="Wasif Hamid — Software Engineer">
+  <meta property="og:description" content="Android apps, applied AI, and backend systems. Portfolio and blog of Wasif Hamid, Dhaka, Bangladesh.">
+  <meta property="og:url" content="https://shitdroid.github.io/">
+  <meta property="og:image" content="https://shitdroid.github.io/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wasif Hamid — Software Engineer">
+  <meta name="twitter:description" content="Android apps, applied AI, and backend systems.">
+  <meta name="twitter:image" content="https://shitdroid.github.io/assets/avatar.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply the saved theme before first paint. The key is shared with the blog (same origin),
+    // so one choice covers both. Without a saved choice, follow the system setting.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -66,22 +88,18 @@
       <article class="project-feature">
         <div class="project-visual visual-roundtable">
           <div class="visual-label"><span>Roundtable</span><span>Android · real-time</span></div>
-          <div class="device-stage">
-            <div class="device device-phone"><div class="device-notch"></div><div class="mock-ui phone-ui"><div class="mock-brand">roundtable<span>●</span></div><div class="mock-kicker">ROOM READY</div><div class="mock-room">The gathering<br><strong>starts here.</strong></div><div class="mock-avatars"><i>W</i><i>R</i><i>S</i><i>+</i></div><div class="mock-action">HOST GAME <b>↗</b></div></div></div>
-            <div class="device device-browser"><div class="browser-bar"><i></i><i></i><i></i><span>roundtable.local/room</span></div><div class="mock-ui browser-ui"><div class="browser-heading">You're in.</div><div class="browser-sub">Waiting for the next round...</div><div class="browser-cards"><b>01</b><b>02</b><b>03</b></div><div class="browser-footer">PLAYER VIEW / CONNECTED</div></div></div>
-          </div>
-          <div class="visual-caption">Mockup of the host app and the browser player view. Real screenshots are on the way.</div>
+          <div class="shot-stack"><img class="shot" src="assets/projects/roundtable-host.webp" alt="Roundtable host screen on Android showing the room code and QR code" loading="lazy" style="--r:-7deg;--y:14px"><img class="shot" src="assets/projects/roundtable-lobby.webp" alt="Player lobby in a browser with the room code and invite link" loading="lazy" style="--r:0deg;--y:-6px"><img class="shot" src="assets/projects/roundtable-game.webp" alt="Love Letter game table in a browser" loading="lazy" style="--r:6deg;--y:14px"></div>
         </div>
         <div class="project-info"><div class="project-number">Multiplayer platform</div><h3>Roundtable</h3><p>An offline-first multiplayer party-game platform. One Android device hosts the room while other players join from a browser over local Wi-Fi.</p><ul class="project-points"><li>Server-authoritative game state and private player views</li><li>WebSocket connections with reconnect and session recovery</li><li>Android host controls and browser-based guest experience</li></ul><div class="tag-list"><span>Kotlin</span><span>Jetpack Compose</span><span>Ktor</span><span>WebSockets</span><span>React</span></div><a class="project-link" href="https://github.com/Shitdroid/Roundtable" target="_blank" rel="noreferrer">View repository <span>↗</span></a></div>
       </article>
 
       <article class="project-row">
-        <div class="project-visual visual-monopoly"><div class="visual-label"><span>Monopoly Tracker</span><span>Android · utility</span></div><div class="board-mock"><div class="board-center"><span>MONOPOLY</span><b>GAME<br>TRACKER</b><small>EN / বাংলা</small></div><div class="board-cell cell-a">START</div><div class="board-cell cell-b">PROPERTY</div><div class="board-cell cell-c">CHANCE</div><div class="board-cell cell-d">JAIL</div><div class="board-cell cell-e">৳ 1,500</div><div class="board-cell cell-f">RAILWAY</div><div class="board-cell cell-g">TAX</div><div class="board-cell cell-h">UTILITY</div></div><div class="visual-caption">Mockup of the board view. Real screenshots are on the way.</div></div>
+        <div class="project-visual visual-monopoly"><div class="visual-label"><span>Monopoly Tracker</span><span>Android · utility</span></div><div class="shot-stack"><img class="shot" src="assets/projects/monopoly-board.webp" alt="Monopoly Tracker board view with players and balances" loading="lazy" style="--r:-6deg;--y:10px"><img class="shot" src="assets/projects/monopoly-property.webp" alt="Property dialog showing price, mortgage and rent in Bengali" loading="lazy" style="--r:5deg;--y:0px"></div></div>
         <div class="project-info"><div class="project-number">Mobile application</div><h3>Monopoly Tracker</h3><p>A companion app for physical Monopoly games, with English and Bengali board support. It keeps track of the game so players can focus on playing.</p><ul class="project-points"><li>Tracks turns, property ownership, rent, trades, and auctions</li><li>Handles debt and bankruptcy settlement</li><li>Supports game backup and restore</li></ul><div class="tag-list"><span>Kotlin</span><span>Jetpack Compose</span><span>Android SDK</span></div><a class="project-link" href="https://github.com/Shitdroid/monopoly-tracker" target="_blank" rel="noreferrer">View repository <span>↗</span></a></div>
       </article>
 
       <article class="project-row project-row-reverse">
-        <div class="project-visual visual-ai"><div class="visual-label"><span>AI Test Taker</span><span>AI · web platform</span></div><div class="ai-mock"><div class="ai-sidebar"><span>STUDY / LAB</span><i></i><i></i><i></i><small>GRE PRACTICE</small></div><div class="ai-content"><div class="ai-top">PRACTICE SESSION <span>VERBAL / 04</span></div><div class="ai-question">Which choice most logically completes the text?</div><div class="ai-line"></div><div class="ai-line short"></div><div class="ai-options"><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b></div><div class="ai-submit">SUBMIT ANSWER ↗</div></div></div><div class="visual-caption">Mockup of a practice session. Real screenshots are on the way.</div></div>
+        <div class="project-visual visual-ai"><div class="visual-label"><span>AI Test Taker</span><span>AI · web platform</span></div><div class="shot-stack shot-stack-wide"><img class="shot shot-wide" src="assets/projects/ai-test-taker-home.webp" alt="AI Test Prep home page with a live evaluation demo" loading="lazy" style="--r:-3deg;--y:0px"><img class="shot shot-wide" src="assets/projects/ai-test-taker-practice.webp" alt="GRE quantitative practice session with a multiple-choice question" loading="lazy" style="--r:3deg;--y:0px"></div></div>
         <div class="project-info"><div class="project-number">AI-assisted learning</div><h3>AI Test Taker</h3><p>A GRE practice platform that uses locally hosted language models for question generation and answer evaluation.</p><ul class="project-points"><li>Web interface for GRE practice and writing exercises</li><li>FastAPI backend with optional Ollama integration</li><li>Built to explore how LLMs can help with exam prep</li></ul><div class="tag-list"><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Ollama</span></div><a class="project-link" href="https://github.com/Shitdroid/AI-Test-Taker" target="_blank" rel="noreferrer">View repository <span>↗</span></a></div>
       </article>
 
@@ -95,32 +113,32 @@
     <section class="research-section section-wrap" id="research"><div class="research-copy"><p class="eyebrow">Research</p><h2>Undergraduate thesis</h2><p>My thesis looked at a pheromone update method for ant colony optimisation, driven by deep reinforcement learning.</p><p>The idea was to use a graph neural network to update pheromone values at inference time, and then test the method on combinatorial optimisation problems.</p><div class="tag-list"><span>Graph Neural Networks</span><span>REINFORCE</span><span>ACO</span><span>TSP</span><span>CVRP</span><span>RCPSP</span></div><div class="research-note"><span>Thesis</span><strong>A Deep Reinforcement Learning Driven Pheromone Update Mechanism for Swarm Intelligence Based Optimization</strong></div></div><div class="research-visual"><div class="research-visual-head"><span>How it works</span><span>GNN + ACO</span></div><div class="pipeline"><div class="pipe-node"><small>Input</small><b>Graph</b><span>Problem instance</span></div><div class="pipe-arrow">→</div><div class="pipe-node pipe-highlight"><small>Learning</small><b>GNN</b><span>Learned update</span></div><div class="pipe-arrow">→</div><div class="pipe-node"><small>Search</small><b>ACO</b><span>Build solutions</span></div></div><div class="pipeline-loop">↶ <span>Feedback from solution quality</span></div><p class="research-visual-caption">A simple picture of the method, not an experimental result.</p></div></section>
 
     <section class="writing-section" id="writing"><div class="section-wrap"><div class="section-heading"><div><p class="eyebrow">Writing</p><h2>Things I've written</h2></div><p class="section-aside">Paper reviews from a course project, and notes I'll add over time.</p></div>
-      <div class="writing-grid">
-        <a class="writing-card" href="/blog/posts/agile-review/">
+      <div class="writing-grid" id="writingGrid">
+        <a class="writing-card" href="blog/posts/agile-review/">
           <span class="writing-date">3 January 2025</span>
           <h3>From Tokens to Mastery: How AGILE is Redefining AI Decision-Making</h3>
           <p>A look at AGILE, a framework that teaches LLM agents to reason, use tools, ask experts for help, and learn from feedback.</p>
           <span class="writing-more">Read post →</span>
         </a>
-        <a class="writing-card" href="/blog/posts/linear-review/">
+        <a class="writing-card" href="blog/posts/linear-review/">
           <span class="writing-date">9 January 2025</span>
           <h3>Review of "Unveiling the Power of Linear Transformers"</h3>
           <p>My review of a blog post on linear transformers, kernelized self-attention, and where the paper leaves results unclear.</p>
           <span class="writing-more">Read post →</span>
         </a>
-        <a class="writing-card" href="/blog/posts/rl-gpt-review/">
+        <a class="writing-card" href="blog/posts/rl-gpt-review/">
           <span class="writing-date">9 January 2025</span>
           <h3>Review of the Blog on RL-GPT (NeurIPS 2024)</h3>
           <p>My review of a blog on RL-GPT, covering the two-agent design, the Minecraft example, and what could be explained better.</p>
           <span class="writing-more">Read post →</span>
         </a>
       </div>
-      <a class="text-link writing-all" href="/blog/">All posts on the blog ↗</a>
+      <a class="text-link writing-all" href="blog/">All posts on the blog ↗</a>
     </div></section>
 
     <section class="about-section" id="about"><div class="section-wrap about-grid"><div><p class="eyebrow">About</p><h2>A bit about how I work</h2></div><div class="about-copy"><p>I like working across the whole stack. That means understanding the problem, shaping the design, and getting the details right in the final product.</p><p>My interests cover Android development, backend systems, applied machine learning, and small tools that make everyday things easier.</p><div class="about-facts"><div><span>Based in</span><strong>Dhaka, Bangladesh</strong></div><div><span>Education</span><strong>BUET · Computer Science</strong></div><div><span>Current role</span><strong>Software Engineer, Samsung R&amp;D</strong></div><div><span>Email</span><strong><a href="mailto:wsf.hmd99@gmail.com">wsf.hmd99@gmail.com</a></strong></div></div></div></div></section>
 
-    <section class="contact-section section-wrap" id="contact"><p class="eyebrow">Contact</p><div class="contact-layout"><h2>Get in touch</h2><div class="contact-side"><p>I'm happy to talk about interesting projects, collaborations, or anything to do with Android and applied AI.</p><a class="email-link" href="mailto:wsf.hmd99@gmail.com">wsf.hmd99@gmail.com <span>↗</span></a><div class="social-links"><a href="https://github.com/Shitdroid" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/wasif-hamid-37b649202" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/blog/">Blog ↗</a><a href="assets/Wasif_Hamid_CV.pdf" target="_blank" rel="noreferrer">Download CV ↓</a></div></div></div></section>
+    <section class="contact-section section-wrap" id="contact"><p class="eyebrow">Contact</p><div class="contact-layout"><h2>Get in touch</h2><div class="contact-side"><p>I'm happy to talk about interesting projects, collaborations, or anything to do with Android and applied AI.</p><a class="email-link" href="mailto:wsf.hmd99@gmail.com">wsf.hmd99@gmail.com <span>↗</span></a><div class="social-links"><a href="https://github.com/Shitdroid" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/wasif-hamid-37b649202" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="blog/">Blog ↗</a><a href="assets/Wasif_Hamid_CV.pdf" target="_blank" rel="noreferrer">Download CV ↓</a></div></div></div></section>
   </main>
   <footer class="site-footer section-wrap"><a class="wordmark" href="#top">Wasif Hamid<span>.</span></a><span>© <span id="year">2026</span> Wasif Hamid</span><a href="#top">Back to top ↑</a></footer>
 </body>
