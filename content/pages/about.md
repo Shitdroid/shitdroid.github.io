@@ -11,6 +11,6 @@ This blog is where I write about papers I read and projects I build. The first p
 
 ## Where to find me
 
-- Portfolio, projects, and contact details: [shitdroid.github.io](https://shitdroid.github.io/)
+- <a href="/">Portfolio, projects, and contact details</a>
 - GitHub: [github.com/Shitdroid](https://github.com/Shitdroid)
 - Email: [wsf.hmd99@gmail.com](mailto:wsf.hmd99@gmail.com)

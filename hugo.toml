@@ -61,9 +61,9 @@ theme = "hugo-blog-awesome"
     name = 'About'
     weight = 30
   [[Languages.en-gb.menu.main]]
-    # Link back to the main portfolio site (absolute URL: Hugo would treat '/' as /blog/)
+    # Hugo resolves menu URLs under /blog/. The parent path resolves to the portfolio root.
     name = 'Portfolio'
-    url = 'https://shitdroid.github.io/'
+    url = '/../'
     weight = 40
   [[Languages.en-gb.menu.main]]
     name = 'GitHub'
