@@ -1,10 +1,199 @@
 // Project-level additions (shadows the theme's empty _custom.scss).
-.post-taxonomy {
+.post-header {
+  margin-bottom: clamp(1.5rem, 4vw, 2rem);
+
+  .header-title {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+}
+
+.post-series,
+.post-details,
+.post-topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 .6rem;
-  margin-top: .25rem;
+  align-items: baseline;
+  gap: .25rem .5rem;
+  line-height: 1.5;
 }
-.post-tag { opacity: .85; }
+
+.post-series {
+  margin-bottom: .5rem;
+  font-size: .8125rem;
+  font-weight: 500;
+
+  a:hover,
+  a:focus-visible { text-decoration: underline; }
+}
+
+.post-details { font-size: .875rem; }
+
+.post-author { font-weight: 600; }
+
+.post-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5rem;
+  white-space: nowrap;
+
+  &:first-child .post-separator { display: none; }
+}
+
+.post-header .post-topics {
+  gap: .5rem;
+  margin-top: .875rem;
+  font-size: .75rem;
+
+  .post-tag {
+    &,
+    &:hover,
+    &:focus { color: inherit; }
+
+    padding: .25rem .625rem;
+    border-radius: .3125rem;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+
+    &:hover,
+    &:focus-visible {
+      background-color: color-mix(in srgb, currentColor 16%, transparent);
+    }
+  }
+}
+
+.post-header + .page-content > figure:first-child {
+  margin: 0 0 1rem;
+}
+
+.article-toc {
+    --toc-border: color-mix(in srgb, currentColor 12%, transparent);
+    --toc-muted: color-mix(in srgb, currentColor 50%, transparent);
+
+    margin: 2rem 0 2.5rem;
+    padding: 0;
+    border: 1px solid var(--toc-border);
+    border-radius: 12px;
+    background: transparent;
+}
+
+/* Header */
+
+.article-toc > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    user-select: none;
+}
+
+.article-toc > summary::-webkit-details-marker {
+    display: none;
+}
+
+.article-toc > summary::marker {
+    content: "";
+}
+
+.article-toc .toc-icon,
+.article-toc .toc-chevron {
+    color: var(--toc-muted);
+    flex-shrink: 0;
+}
+
+.article-toc .toc-chevron {
+    margin-left: auto;
+    transition: transform 180ms ease;
+}
+
+.article-toc[open] .toc-chevron {
+    transform: rotate(180deg);
+}
+
+.article-toc[open] > summary {
+    border-bottom: 1px solid var(--toc-border);
+}
+
+/* Content */
+
+.article-toc #TableOfContents {
+    display: block;
+    padding: 0.75rem 1.25rem 1rem;
+    margin: 0;
+    background: none;
+}
+
+.article-toc #TableOfContents ul,
+.article-toc #TableOfContents ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Section numbering */
+
+.article-toc #TableOfContents > :is(ul, ol) {
+    counter-reset: toc-section;
+}
+
+.article-toc #TableOfContents > :is(ul, ol) > li {
+    counter-increment: toc-section;
+    position: relative;
+    padding-left: 2.25rem;
+    margin: 0;
+}
+
+.article-toc #TableOfContents > :is(ul, ol) > li::before {
+    content: counter(toc-section, decimal-leading-zero);
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: var(--toc-muted);
+}
+
+/* Section links */
+
+.article-toc #TableOfContents a {
+    display: block;
+    padding: 0.4rem 0;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: opacity 150ms ease;
+}
+
+.article-toc #TableOfContents a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Nested headings */
+
+.article-toc #TableOfContents li > :is(ul, ol) {
+    padding-left: 1rem;
+    border-left: 1px solid var(--toc-border);
+    margin: 0.25rem 0 0.5rem;
+}
+
+.article-toc #TableOfContents li li a {
+    font-size: 0.825rem;
+    color: var(--toc-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-toc * {
+        transition: none;
+    }
+}
+
 .term-list { list-style: none; padding: 0; li { margin: .4rem 0; } }
 .term-count { opacity: .6; }

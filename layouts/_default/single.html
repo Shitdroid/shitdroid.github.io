@@ -2,25 +2,48 @@
 <div class="wrapper post">
     <main class="page-content" aria-label="Content">
         <article>
-            <header class="header">
+            {{ $isPost := eq .Type "posts" }}
+            <header class="header{{ if $isPost }} post-header{{ end }}">
+                {{ if $isPost }}
+                    {{ with .GetTerms "series" }}
+                    <div class="post-series">
+                        {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+                    </div>
+                    {{ end }}
+                {{ end }}
                 <h1 class="header-title">{{ .Title }}</h1>
-                {{ $configDateFormat := .Site.Params.dateFormat | default ":date_medium" }}
-                {{ with .Date }}
-                {{ $ISO_time := dateFormat "2006-01-02T15:04:05-07:00" . }}
-                <div class="post-meta">
-                    <time datetime="{{ $ISO_time }}" itemprop="datePublished"> {{ . | time.Format $configDateFormat }} </time>
+                {{ if $isPost }}
+                <div class="post-details">
+                    {{ with .Params.author | default .Site.Params.author.name }}
+                    <span class="post-author" itemprop="author">{{ . }}</span>
+                    {{ end }}
+                    {{ if not .Date.IsZero }}
+                    {{ $dateFormat := .Site.Params.dateFormat | default "Jan 2, 2006" }}
+                    <span class="post-stat">
+                        <span class="post-separator" aria-hidden="true">·</span>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}" itemprop="datePublished">{{ .Date | time.Format $dateFormat }}</time>
+                    </span>
+                    {{ end }}
+                    <span class="post-stat"><span class="post-separator" aria-hidden="true">·</span> {{ .ReadingTime }} min read</span>
+                </div>
+                {{ with .GetTerms "tags" }}
+                <div class="post-topics">
+                    {{ range . }}
+                    <a class="post-tag" href="{{ .RelPermalink }}">{{ replace .LinkTitle "-" " " }}</a>
+                    {{ end }}
                 </div>
                 {{ end }}
-                {{ if eq .Type "posts" }}
-                <div class="post-meta post-taxonomy">
-                    <span>{{ .ReadingTime }} min read</span>
-                    {{ with .GetTerms "series" }}{{ range . }}<span>· Series: <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>{{ end }}{{ end }}
-                    {{ with .GetTerms "tags" }}<span class="post-tags">{{ range . }}<a class="post-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</span>{{ end }}
+                {{ else if not .Date.IsZero }}
+                {{ $dateFormat := .Site.Params.dateFormat | default ":date_medium" }}
+                <div class="post-meta">
+                    <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" itemprop="datePublished">{{ .Date | time.Format $dateFormat }}</time>
                 </div>
                 {{ end }}
             </header>
-            {{ partial "toc.html" .}}
             <div class="page-content">
+                {{ if not (or (.HasShortcode "inline-toc") (.HasShortcode "toc")) }}
+                    {{ partial "toc.html" . }}
+                {{ end }}
                 {{ .Content }}
             </div>
         </article>

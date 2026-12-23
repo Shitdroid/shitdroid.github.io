@@ -22,7 +22,7 @@ Pushing to `main` runs `.github/workflows/hugo.yaml`. It builds the blog into `p
 
 ## Writing a post
 
-`hugo new posts/my-post/index.md`, then set `tags` and optionally `series` in the front matter. Posts and pages with `draft: true` are not built; `roundtable-reconnect`, `thesis-gnn-aco` and `pages/now.md` are outlines waiting to be filled in. Run `hugo server -D` to preview drafts. The portfolio's "Writing" section loads the three newest posts from `/blog/posts/index.json`, so it updates itself. The cards in `index.html` are only a fallback.
+`hugo new posts/my-post/index.md`, then set `tags` and optionally `series` in the front matter. Posts and pages with `draft: true` are omitted from the published build. Run `hugo server -D` to preview drafts. The portfolio's "Writing" section loads the three newest posts from `/blog/posts/index.json`, so it updates itself. The cards in `index.html` are only a fallback.
 
 ## Project visuals
 

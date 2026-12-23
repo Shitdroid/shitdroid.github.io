@@ -1,0 +1,6 @@
+{{- if .Param "toc" }}
+<details class="toc"{{ if .Param "tocOpen" }} open{{ end }}>
+    <summary><b>{{ T "single.table_of_contents" }}</b></summary>
+    {{ .TableOfContents }}
+</details>
+{{- end }}
