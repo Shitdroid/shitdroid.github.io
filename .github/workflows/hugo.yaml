@@ -66,7 +66,7 @@ jobs:
         run: |
           cp index.html styles.css script.js robots.txt sitemap.xml public/
           mkdir -p public/assets/projects
-          cp assets/favicon.svg assets/avatar.jpg public/assets/
+          cp assets/favicon.svg assets/avatar.jpg assets/analytics.js public/assets/
           cp assets/*.pdf public/assets/ 2>/dev/null || true
           cp assets/projects/* public/assets/projects/ 2>/dev/null || true
           rm -f public/assets/projects/README.md

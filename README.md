@@ -20,6 +20,10 @@ Opening `index.html` directly also works for the portfolio, but the blog links w
 
 Pushing to `main` runs `.github/workflows/hugo.yaml`. It builds the blog into `public/blog/`, copies the portfolio files into `public/`, checks internal links with lychee (offline, so external sites cannot break the build), and deploys `public/` to GitHub Pages.
 
+## Visitor analytics
+
+The portfolio and blog share the `siteCode` in `assets/analytics.js` and send visits only from `https://shitdroid.github.io`. The [GoatCounter dashboard](https://shitdroid.goatcounter.com/) shows `/` for the portfolio and `/blog/` and its subpaths for the blog. Clear `siteCode` to disable tracking.
+
 ## Writing a post
 
 `hugo new posts/my-post/index.md`, then set `tags` and optionally `series` in the front matter. Posts and pages with `draft: true` are omitted from the published build. Run `hugo server -D` to preview drafts. The portfolio's "Writing" section loads the three newest posts from `/blog/posts/index.json`, so it updates itself. The cards in `index.html` are only a fallback.

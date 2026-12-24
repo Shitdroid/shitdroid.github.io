@@ -9,7 +9,7 @@ rm -rf "$OUT"
 hugo --minify --baseURL http://localhost:8000/blog/ --destination "$OUT/blog"
 cp index.html styles.css script.js robots.txt sitemap.xml "$OUT/"
 mkdir -p "$OUT/assets/projects"
-cp assets/favicon.svg assets/avatar.jpg "$OUT/assets/"
+cp assets/favicon.svg assets/avatar.jpg assets/analytics.js "$OUT/assets/"
 cp assets/*.pdf "$OUT/assets/" 2>/dev/null || true
 cp assets/projects/* "$OUT/assets/projects/" 2>/dev/null || true
 rm -f "$OUT/assets/projects/README.md"
